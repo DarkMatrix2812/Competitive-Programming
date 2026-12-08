@@ -233,19 +233,25 @@ int lcm(int a, int b)
 vector<vector<int>> adj;
 vector<int> d, p;
 vector<bool> vis;
+vector<int> subtree_sz;
 // d.assign(n + 1, -1);
 // p.assign(n + 1, -1);
 // vis.assign(n + 1, false);
+// subtree_sz.assign(n + 1, false);
 void bfs(int s)
 {
     queue<int> q;
+    vector<int> order;    
     q.push(s);
     vis[s] = true;
     d[s] = 0;
+    p[s] = -1;
     while(!q.empty())
     {
         int v = q.front();
         q.pop();
+        order.push_back(v);
+        subtree_sz[v] = 1;    
         for(int u : adj[v])
         {
             if (!vis[u])
@@ -256,6 +262,11 @@ void bfs(int s)
                 q.push(u);
             }
         }
+    }
+    for(int i = order.size() - 1; i > 0; i --)
+    {
+        int v = order[i];
+        subtree_sz[p[v]] += subtree_sz[v];
     }
 }
 vector<int> color, tin, tout;
