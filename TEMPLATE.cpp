@@ -524,6 +524,40 @@ void tarjan(int n)
     }
 }
 
+vector<int> mst_parent;
+vector<bool> in_tree;
+int mst_cost;
+bool mst_connected;
+// mst_parent.assign(n + 1, -1);
+// in_tree.assign(n + 1, false);
+void prim(int n)
+{
+    mst_cost = 0;
+    mst_connected = false;
+    priority_queue<pair<int, pair<int, int>>, vector<pair<int, pair<int, int>>>, greater<pair<int, pair<int, int>>>> pq;
+    pq.push({0, {1, -1}}); // {weight, {vertex, parent}}
+    int taken = 0;
+    while (!pq.empty())
+    {
+        auto [w, info] = pq.top();
+        pq.pop();
+        auto [v, from] = info;
+        if (in_tree[v]) continue;
+        in_tree[v] = true;
+        mst_parent[v] = from;
+        mst_cost += w;
+        taken++;
+        for (auto [u, weight] : adjd[v])
+        {
+            if (!in_tree[u])
+            {
+                pq.push({weight, {u, v}});
+            }
+        }
+    }
+    mst_connected = (taken == n);
+}
+
 // --- DSU ---
 vector<int> parent;
 vector<int> sz; 

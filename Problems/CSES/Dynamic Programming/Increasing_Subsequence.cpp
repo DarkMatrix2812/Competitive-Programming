@@ -614,23 +614,16 @@ void solve()
     {
         cin >> x[i];
     }
-    vector<int> vals = x;
-    // coordinate compression
-    sort(vals.begin(), vals.end());
-    vals.erase(unique(vals.begin(), vals.end()), vals.end());
-    for (int &v : x)
+    vector<int> dp(n + 1, LLONG_MAX); // dp[i] = smallest possible last element of subsequence of length i
+    dp[0] = LLONG_MIN;
+    int ans = 0;
+    for (int val : x)
     {
-        v = lower_bound(vals.begin(), vals.end(), v) - vals.begin() + 1;
+        int idx = lower_bound(dp.begin(), dp.begin() + ans + 1, val) - dp.begin();
+        dp[idx] = val;
+        ans = max(ans, idx);
     }
-    vector<int> dp(n, 1); // dp[i] = length of longest increasing subsequence ending at index i
-    bit_n = n;
-    bit_arr.assign(bit_n + 1, 0);
-    for (int i = 0; i < n; i ++)
-    {
-        dp[i] = fenwick_query(x[i] - 1) + 1;
-        fenwick_update(x[i], dp[i]);
-    }
-    cout << *max_element(dp.begin(), dp.end());
+    cout << ans;
 }
 int32_t main() 
 {
